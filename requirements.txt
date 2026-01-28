@@ -1,0 +1,9 @@
+Django==5.2.5
+reportlab==4.4.3
+
+pillow
+reportlab
+django-crispy-forms
+django-environ
+djangorestframework
+

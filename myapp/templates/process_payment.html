@@ -1,0 +1,481 @@
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Payment - SAHYA FOOD PRODUCTS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .payment-header {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .payment-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #ff0000;
+        }
+
+        .payment-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .payment-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .payment-body {
+            padding: 2rem;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #ff0000;
+        }
+
+        .order-summary h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #ff0000;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #ff0000;
+        }
+
+        .payment-methods {
+            margin-bottom: 2rem;
+        }
+
+        .payment-methods h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .method-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .method-option:hover {
+            border-color: #ff0000;
+            background: #fff5f5;
+        }
+
+        .method-option input[type="radio"] {
+            margin-right: 1rem;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .method-option i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #ff0000;
+        }
+
+        .method-details {
+            flex: 1;
+        }
+
+        .method-details strong {
+            display: block;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .method-details small {
+            color: #666;
+        }
+
+        .card-form {
+            display: none;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .card-form.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff0000;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .demo-note {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .demo-note i {
+            color: #ffc107;
+            margin-right: 0.5rem;
+        }
+
+        .demo-note strong {
+            color: #856404;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn.loading .spinner {
+            display: inline-block;
+        }
+
+        .btn.loading span {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                margin: 20px;
+            }
+
+            .payment-body {
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% csrf_token %}
+    
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>
+                <i class="fas fa-lock"></i>
+                Secure Payment
+            </h1>
+            <p>SAHYA FOOD PRODUCTS</p>
+        </div>
+
+        <div class="payment-body">
+            <div class="demo-note">
+                <i class="fas fa-info-circle"></i>
+                <strong>DEMO MODE:</strong> This is a fake payment system for testing purposes only.
+            </div>
+
+            <div class="order-summary">
+                <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+                <div class="summary-item">
+                    <span>Order ID:</span>
+                    <span><strong>{{ order.id }}</strong></span>
+                </div>
+                <div class="summary-item">
+                    <span>Items:</span>
+                    <span>{{ order.items.count }} item(s)</span>
+                </div>
+                <div class="summary-item">
+                    <span>Total Amount:</span>
+                    <span>₹{{ order.total_price }}</span>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <h3>Select Payment Method</h3>
+                
+                <label class="method-option">
+                    <input type="radio" name="payment" value="card" checked onchange="showCardForm()">
+                    <i class="fas fa-credit-card"></i>
+                    <div class="method-details">
+                        <strong>Credit/Debit Card</strong>
+                        <small>Visa, Mastercard, Rupay</small>
+                    </div>
+                </label>
+
+                <label class="method-option">
+                    <input type="radio" name="payment" value="upi" onchange="hideCardForm()">
+                    <i class="fab fa-google-pay"></i>
+                    <div class="method-details">
+                        <strong>UPI Payment</strong>
+                        <small>Google Pay, PhonePe, Paytm</small>
+                    </div>
+                </label>
+
+                <label class="method-option">
+                    <input type="radio" name="payment" value="cod" onchange="hideCardForm()">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div class="method-details">
+                        <strong>Cash on Delivery</strong>
+                        <small>Pay when you receive</small>
+                    </div>
+                </label>
+            </div>
+
+            <div class="card-form active" id="cardForm">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumber">
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="JOHN DOE" id="cardName">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" id="expiry">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" maxlength="3" id="cvv">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="processPayment()">
+                <span>
+                    <i class="fas fa-check-circle"></i>
+                    Pay ₹{{ order.total_price }}
+                </span>
+                <div class="spinner"></div>
+            </button>
+
+            <a href="{% url 'order_details' order.id %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                Back to Order
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function showCardForm() {
+            document.getElementById('cardForm').classList.add('active');
+        }
+
+        function hideCardForm() {
+            document.getElementById('cardForm').classList.remove('active');
+        }
+
+        // Format card number with spaces
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Format expiry date
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Only allow numbers in CVV
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        function processPayment() {
+            const btn = document.querySelector('.btn-primary');
+            const selectedMethod = document.querySelector('input[name="payment"]:checked').value;
+            
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            // Create form and submit
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '';
+            
+            // Add CSRF token
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            const csrfInput = document.createElement('input');
+            csrfInput.type = 'hidden';
+            csrfInput.name = 'csrfmiddlewaretoken';
+            csrfInput.value = csrfToken;
+            form.appendChild(csrfInput);
+            
+            // Add payment method
+            const methodInput = document.createElement('input');
+            methodInput.type = 'hidden';
+            methodInput.name = 'payment_method';
+            
+            // Set friendly payment method names
+            let methodName = selectedMethod;
+            if (selectedMethod === 'card') methodName = 'Credit/Debit Card';
+            if (selectedMethod === 'upi') methodName = 'UPI Payment';
+            if (selectedMethod === 'cod') methodName = 'Cash on Delivery';
+            
+            methodInput.value = methodName;
+            form.appendChild(methodInput);
+            
+            document.body.appendChild(form);
+            
+            setTimeout(() => {
+                form.submit();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

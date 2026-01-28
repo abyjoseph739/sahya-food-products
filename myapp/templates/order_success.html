@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - SAHYA FOOD PRODUCTS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #000;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-image {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-desktop {
+            display: none;
+        }
+
+        .nav-desktop a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-desktop a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: #ff0000;
+            transition: width 0.3s ease;
+        }
+
+        .nav-desktop a:hover::after {
+            width: 100%;
+        }
+
+        .nav-desktop a:hover {
+            color: #ff0000;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .nav-mobile {
+            position: fixed;
+            top: 80px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 80px);
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            gap: 1rem;
+        }
+
+        .nav-mobile.active {
+            left: 0;
+        }
+
+        .nav-mobile a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 1rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-mobile a:hover {
+            border-left-color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+            transform: translateX(10px);
+        }
+
+        .success-container {
+            max-width: 800px;
+            margin: 100px auto 0;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-header {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: scaleIn 0.5s ease 0.3s both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .success-header h1 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .order-details {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .detail-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-section h2 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-section h2 i {
+            color: #ff0000;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid #ff0000;
+        }
+
+        .info-box label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .info-box .value {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .payment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00b894;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .products-table thead {
+            background: #f8f9fa;
+        }
+
+        .products-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .products-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            color: #666;
+        }
+
+        .products-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .quantity-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .price {
+            color: #ff0000;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .total-row {
+            background: #fff3f3;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .total-row td {
+            color: #ff0000;
+            border-bottom: none;
+        }
+
+        .action-buttons {
+            background: white;
+            border-radius: 0 0 20px 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .delivery-info {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .delivery-info i {
+            font-size: 2rem;
+            color: #4caf50;
+        }
+
+        .delivery-info .content {
+            flex: 1;
+        }
+
+        .delivery-info .content strong {
+            display: block;
+            color: #2e7d32;
+            margin-bottom: 0.3rem;
+        }
+
+        .delivery-info .content span {
+            color: #558b2f;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-desktop {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+
+            .logo-image {
+                height: 40px;
+            }
+
+            .success-header {
+                padding: 2rem 1rem;
+            }
+
+            .success-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .order-details {
+                padding: 1.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-table {
+                font-size: 0.9rem;
+            }
+
+            .products-table th,
+            .products-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+
+            .btn {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1rem;
+            }
+
+            .logo-image {
+                height: 35px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .header,
+            .action-buttons {
+                display: none;
+            }
+
+            .success-container {
+                box-shadow: none;
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'images/sahyalogo.png' %}" alt="SAHYA Logo" class="logo-image">
+                <h1>SAHYA FOOD PRODUCTS</h1>
+            </a>
+        </div>
+    </header>
+
+    <div class="success-container">
+        <!-- Success Header -->
+        <div class="success-header">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1>Order Placed Successfully!</h1>
+            <p>Thank you for your order. We'll send you a confirmation email shortly.</p>
+        </div>
+
+        <!-- Order Details -->
+        <div class="order-details">
+            <!-- Order Information -->
+            <div class="detail-section">
+                <h2><i class="fas fa-info-circle"></i> Order Information</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <label>Order ID</label>
+                        <div class="value">#{{ order.id }}</div>
+                    </div>
+                    <div class="info-box">
+                        <label>Order Date</label>
+                        <div class="value">{{ order.created_at|date:"M d, Y" }}</div>
+                    </div>
+                    <div class="info-box">
+                        <label>Order Time</label>
+                        <div class="value">{{ order.created_at|time:"h:i A" }}</div>
+                    </div>
+                    <div class="info-box">
+                        <label>Status</label>
+                        <div class="value">{{ order.status|default:"Confirmed" }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="detail-section">
+                <h2><i class="fas fa-credit-card"></i> Payment Details</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <label>Payment Method</label>
+                        <div class="value">
+                            <span class="payment-badge">
+                                <i class="fas fa-check-circle"></i>
+                                {{ payment_method|default:"Credit Card" }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <label>Payment Status</label>
+                        <div class="value" style="color: #00b894;">Paid</div>
+                    </div>
+                    <div class="info-box">
+                        <label>Total Amount</label>
+                        <div class="value price">₹{{ order.total_price }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="detail-section">
+                <h2><i class="fas fa-box-open"></i> Product Details</h2>
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items_with_subtotal %}
+                        <tr>
+                            <td class="product-name">{{ item.product_name }}</td>
+                            <td><span class="quantity-badge">{{ item.quantity }}</span></td>
+                            <td class="price">₹{{ item.price }}</td>
+                            <td class="price">₹{{ item.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align: right; padding-right: 2rem;">TOTAL</td>
+                            <td class="price">₹{{ order.total_price }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Delivery Information -->
+            <div class="detail-section">
+                <h2><i class="fas fa-shipping-fast"></i> Delivery Address</h2>
+                <div class="info-box" style="border-left-color: #4caf50;">
+                    <label>Shipping To</label>
+                    <div class="value">{{ order.user.first_name }} {{ order.user.last_name }}</div>
+                    <p style="margin-top: 0.5rem; color: #666;">{{ order.address }}</p>
+                </div>
+
+                <div class="delivery-info">
+                    <i class="fas fa-truck"></i>
+                    <div class="content">
+                        <strong>Expected Delivery</strong>
+                        <span>Your order will be delivered within 5-7 business days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="{% url 'download_invoice' order.id %}" class="btn btn-primary">
+                <i class="fas fa-download"></i>
+                Download Invoice
+            </a>
+            <a href="{% url 'order_history' %}" class="btn btn-secondary">
+                <i class="fas fa-history"></i>
+                View All Orders
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Print functionality
+        function printPage() {
+            window.print();
+        }
+
+        // Show confetti animation
+        window.addEventListener('load', function() {
+            console.log('Order placed successfully!');
+        });
+    </script>
+</body>
+</html>
